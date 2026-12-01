@@ -32,6 +32,8 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/bootstrap', express.static(path.join(__dirname, 'node_modules', 'bootstrap', 'dist')));
+const cors = require('cors');
+app.use('/api', cors());
 app.use('/api', apiRouter);
 
 app.use('/', indexRouter);
