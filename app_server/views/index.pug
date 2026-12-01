@@ -25,25 +25,12 @@ block content
           p= card.text
           span.card-link= card.linkText
 
-  //- Teams section
+  //- Teams section (drawn by Angular)
   .section-header.teams-header
     span.section-label= teamsSection.label
     h2= teamsSection.title
 
-  .row.g-3
-    each team in teams
-      .col-12.col-md-6
-        .card.h-100
-          .card-body
-            h4
-              | #{team.name}
-              small.ms-2
-                +outputRating(team.rating)
-              span.badge.rounded-pill.bg-dark.float-end #{team.titles} titles
-            p.address #{team.stadium}, #{team.city}, #{team.country}
-            .facilities
-              each honour in team.honours
-                span.badge.bg-success-subtle.text-success-emphasis.me-1= honour
+  app-team-list Loading teams...
 
   //- Intro section
   .intro-section
@@ -52,3 +39,9 @@ block content
       h2= intro.title
       p= intro.text
       a.text-link(href=intro.link.href)= intro.link.label
+
+block styles
+  link(rel='stylesheet', href='/build/styles.css')
+
+block scripts
+  script(type='module', src='/build/main.js')

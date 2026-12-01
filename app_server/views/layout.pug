@@ -7,6 +7,8 @@ html(lang='en')
     link(rel='stylesheet', href='/stylesheets/bootstrap.min.css')
     link(rel='stylesheet', href='/stylesheets/font-awesome.min.css')
     link(rel='stylesheet', href='/stylesheets/style.css')
+    base(href='/')
+    block styles
 
   body
     nav.navbar.navbar-expand-lg.navbar-dark.bg-dark
@@ -32,3 +34,4 @@ html(lang='en')
         small= site.footer
 
     script(src='/bootstrap/js/bootstrap.bundle.min.js')
+    block scripts

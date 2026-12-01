@@ -1,13 +1,4 @@
-const axios = require('axios');
-
-const apiOptions = {
-  server: 'http://localhost:3000'
-};
-if (process.env.NODE_ENV === 'production') {
-  apiOptions.server = 'https://YOUR-APP-NAME.onrender.com';
-}
-
-const _renderHomepage = function(req, res, teams) {
+const _renderHomepage = function(req, res) {
   res.render('index', {
     title: 'Champions League',
     hero: {
@@ -39,7 +30,6 @@ const _renderHomepage = function(req, res, teams) {
       label: 'THE CLUBS',
       title: 'Champions League Teams'
     },
-    teams: teams,
     intro: {
       label: 'THE COMPETITION',
       title: 'Where football legends are made',
@@ -50,15 +40,8 @@ const _renderHomepage = function(req, res, teams) {
 };
 
 /* GET home page */
-const home = async function(req, res) {
-  let teams = [];
-  try {
-    const response = await axios.get(apiOptions.server + '/api/teams');
-    teams = response.data;
-  } catch (err) {
-    console.log('API error:', err.message);
-  }
-  _renderHomepage(req, res, teams);
+const home = function(req, res) {
+  _renderHomepage(req, res);
 };
 
 module.exports = {
