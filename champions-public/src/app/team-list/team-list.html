@@ -1,0 +1,23 @@
+@for (team of teams(); track team._id) {
+      <div class="card mb-3">
+    <div class="card-body">
+      <h4>
+        {{ team.name }}
+        <small>&nbsp;
+          @for (star of stars; track star) {
+            <i class="fa" [class.fa-star]="star <= team.rating" [class.fa-star-o]="star > team.rating"></i>
+          }
+        </small>
+        <span class="badge rounded-pill bg-secondary float-end">{{ team.titles | titles }}</span>
+      </h4>
+      <p class="address">{{ team.stadium }}, {{ team.city }}, {{ team.country }}</p>
+      <div class="facilities">
+        @for (honour of team.honours; track honour.competition) {
+          <span class="badge bg-success-subtle text-success-emphasis">
+            {{ honour.titles }}x {{ honour.competition }}
+          </span>
+        }
+      </div>
+    </div>
+  </div>
+}
