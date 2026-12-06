@@ -13,21 +13,6 @@ const honourSchema = new mongoose.Schema({
   lastWon: Number
 });
 
-const reviewSchema = new mongoose.Schema({
-  author: String,
-  rating: {
-    type: Number,
-    required: true,
-    min: 0,
-    max: 5
-  },
-  reviewText: String,
-  createdOn: {
-    type: Date,
-    'default': Date.now
-  }
-});
-
 const teamSchema = new mongoose.Schema({
   name: {
     type: String,
@@ -52,12 +37,7 @@ const teamSchema = new mongoose.Schema({
     min: 0
   },
   description: String,
-  coords: {
-    type: [Number],
-    index: '2dsphere'
-  },
-  honours: [honourSchema],
-  reviews: [reviewSchema]
+  honours: [honourSchema]
 });
 
 mongoose.model('Team', teamSchema);
