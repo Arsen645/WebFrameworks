@@ -200,7 +200,7 @@ color: #38d9a9;
 @media (max-width: 767px) {
 .hero {
 min-height: 380px;
-margin-top: -1rem;
+margin-top: 0rem;
 padding: 70px 25px;
 }
 

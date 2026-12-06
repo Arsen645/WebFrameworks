@@ -2,7 +2,7 @@ const axios = require('axios');
 
 const apiOptions = { server: 'http://localhost:3000' };
 if (process.env.NODE_ENV === 'production') {
-  apiOptions.server = 'https://YOUR-APP-NAME.onrender.com';
+  apiOptions.server = 'https://webframeworks-rj9w.onrender.com/';
 }
 
 const _renderLogin = function(req, res, error) {
